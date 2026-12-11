@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% extends 'workouts/base.html' %}
+
+{% block title %}Moje treningi{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Lista moich treningów</h1>
+
+        {% for workout in workouts %}
+            <article>
+                <h2>{{ workout.nazwa }}</h2>
+                <p>Data: {{ workout.data }}</p>
+                <p>Czas trwania: {{ workout.czas_trwania }} min</p>
+
+                {% if workout.wykonany %}
+                    <span>Status: Wykonany</span>
+                {% else %}
+                    <span>Status: Zaplanowany</span>
+                {% endif %}
+
+                <ul>
+                    {% for exercise in workout.exercises.all %}
+                        <li>{{ exercise.nazwa }} ({{ exercise.serie }} x {{ exercise.powtorzenia }})</li>
+                    {% empty %}
+                        <li>Brak przypisanych ćwiczeń.</li>
+                    {% endfor %}
+                </ul>
+            </article>
+        {% empty %}
+            <p>Nie masz jeszcze żadnych treningów.</p>
+        {% endfor %}
+    </section>
+{% endblock %}
+</body>
+</html>
