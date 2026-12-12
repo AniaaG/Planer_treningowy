@@ -1,0 +1,15 @@
+{% extends 'workouts/base.html' %}
+{% block title %}REJESTRACJA{% endblock %}
+{% block content %}
+<section>
+    <h1>Załóż nowe konto</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Zarejestruj się</button>
+    </form>
+<p>
+    <a href="{% url 'login' %}">Masz już konto?</a>
+</p>
+</section>
+{% endblock %}
